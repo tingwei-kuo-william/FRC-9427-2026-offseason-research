@@ -4,20 +4,14 @@ Robot code for FRC Team 9427's 2026 offseason. The focus is a custom swerve stac
 
 This drive has been field-tested and runs well. Several details, especially gains, still need more tuning.
 
-We are grateful to the FRC community for publishing so much of this work. The algorithms here are not Team 9427's alone. Where we can point to a specific source, we do; the rest is common practice across many open-source codebases.
+We are grateful to the FRC community for publishing so much of this work. The algorithms here are not Team 9427's alone.
 
 ## Swerve algorithms
 
 | Algorithm | What it does | Inspired by |
 | --- | --- | --- |
-| Field-oriented drive | Converts field-frame chassis velocity into robot frame |  |
-| Signed-square joysticks | Squares stick magnitude while keeping sign |  |
-| Inverse kinematics + center of rotation | Solves module speed and angle from chassis `vx`, `vy`, and `ω`, including a moving center of rotation |  |
-| Desaturation | Scales all module speeds together if any wheel would exceed max speed |  |
-| Module optimize | Reverses wheel direction instead of rotating more than 90° |  |
 | Cosine compensation | Scales drive speed by `\|cos(steer error)\|` while the module is still turning | 1690 |
-| Traction / acceleration limiting | Limits chassis acceleration from friction, remaining forward budget, and front / side / skid caps | 9427 |
-| Heading-aligned velocity limiting | Rotates the previous limited velocity with gyro heading so accel limits stay consistent while spinning |  |
+| Traction / acceleration limiting | Limits chassis acceleration from friction, remaining forward budget, and front / side / skid caps | 1690 |
 | Normal compensation | Adds a lateral correction while translating and rotating (currently `k = 0`) | 2056 |
 | Heading hold | Holds heading with a delayed P controller when the driver is translating but not rotating | 2056 |
 | Evade | Moves the center of rotation onto a module chosen along the current velocity | 1323 |
